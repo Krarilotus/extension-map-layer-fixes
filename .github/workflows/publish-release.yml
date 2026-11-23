@@ -1,7 +1,6 @@
 name: Publish PR release
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  # Runs only when started by hand (Actions tab > Run workflow), to save CI minutes.
   workflow_dispatch:
     inputs:
       pr:
