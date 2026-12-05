@@ -1,14 +1,17 @@
 -- Region IDs belong to the native connectivity layer and are unsigned shorts.
 -- The original outer scan reads only a byte, revisiting regions 256, 512, etc.
 local M={}
-M.profiles={
-  SHC={address=0x4996ce,regions=0x1df70d8},
-  Extreme={address=0x49983e,regions=0x288a5d8},
-}
+M.pattern='80 3C 45 ? ? ? ? 00 0F 85 ? ? ? ? F7 04 85 ? ? ? ? B1 14 50 4A'
 
 local function word(bytes,value)
   value=value%4294967296
   for _=1,4 do bytes[#bytes+1]=value%256; value=math.floor(value/256) end
+end
+
+-- The region label array is the compare's displacement operand.
+function M.site(address)
+  local b=core.readBytes(address+3,4)
+  return {address=address,regions=b[1]+b[2]*256+b[3]*65536+b[4]*16777216}
 end
 
 function M.original(site)
@@ -27,16 +30,13 @@ function M.patch(site,target)
 end
 
 function M.prepare()
-  local address=core.AOBScan('80 3C 45 ? ? ? ? 00 0F 85 ? ? ? ? F7 04 85 ? ? ? ? B1 14 50 4A')
-  local selected
-  for _,site in pairs(M.profiles) do if address==site.address then selected=site end end
-  assert(selected,'map-layer-fixes: unsupported connectivity scan')
-  require('code/patch-bytes').verify(address,M.original(selected))
+  local site=M.site(core.AOBScan(M.pattern))
+  require('code/patch-bytes').verify(site.address,M.original(site))
   local target=core.allocateCode(14)
-  local jump,body=M.patch(selected,target)
+  local jump,body=M.patch(site,target)
   return function()
     core.writeCode(target,body)
-    core.writeCode(address,jump)
+    core.writeCode(site.address,jump)
   end
 end
 return M

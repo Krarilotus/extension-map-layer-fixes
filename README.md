@@ -2,13 +2,12 @@
 
 Repairs native map connectivity without replacing the game's pathfinder.
 
-**Experimental preview for Crusader 1.41 and Extreme 1.41 with UCP3 3.0.7
-or later.** Native automated checks pass; live gameplay and multiplayer
-validation are still pending.
+For Crusader 1.41 and Extreme 1.41 with UCP3 3.0.7 or later. Native automated
+checks pass; live gameplay and multiplayer validation are still pending.
 
 ## Install and try it
 
-1. Download `map-layer-fixes-0.1.3.zip` from the newest
+1. Download `map-layer-fixes-0.1.4.zip` from the newest
    [PR preview release](https://github.com/Krarilotus/extension-map-layer-fixes/releases).
    Use the module ZIP, not GitHub's source-code archive.
 2. Import the ZIP with the UCP launcher’s **+** button, enable **Map Layer Fixes**,
@@ -39,6 +38,9 @@ existing candidate scoring and do not change which side troops dig from.
 Controlled tests execute the original flood fill. The reported saved match still
 needs its own causal check; this preview does not claim that every stalled worker
 or slow match has the same cause.
+
+Each fix finds its game code by signature at startup. If the code is missing or
+differs, that fix stays off, an ERROR names it, and the other fix still applies.
 
 The bounds correction was reproduced against both original executables with an
 empty list, no eligible candidate, and valid first/second candidates. Live match
