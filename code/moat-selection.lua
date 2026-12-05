@@ -1,6 +1,5 @@
 -- Moat indexes are zero-based. -1 means that no candidate was found.
 local M={}
-M.profiles={SHC=0x5111d0,Extreme=0x511550}
 
 function M.patches(entry)
   return {
@@ -14,8 +13,6 @@ end
 
 function M.prepare()
   local entry=core.AOBScan('83 EC 18 53 8B 5C 24 24 69 DB 90 04 00 00 0F BF 93 ? ? ? ? 55 8B E9')
-  assert(entry==M.profiles.SHC or entry==M.profiles.Extreme,
-    'map-layer-fixes: unsupported moat selector')
   local changes=M.patches(entry)
   for _,change in ipairs(changes) do
     require('code/patch-bytes').verify(change.address,change.expected)

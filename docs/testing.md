@@ -11,8 +11,8 @@ tests. These execute code from those files in an emulator, without touching a
 running game. Without the files, these tests explicitly skip.
 
 The checks cover region 256 retaining its identity across connected tiles, moat
-selection with empty/ineligible/first/second candidates, patch conflicts preventing
-installation, and startup from the extracted release ZIP in both game variants.
+selection with empty/ineligible/first/second candidates, a patch conflict turning
+off only its own fix, and startup from the extracted release ZIP in both game variants.
 Packaging checks ensure the README and all nine launcher descriptions are present.
 
 ## Live acceptance — still pending

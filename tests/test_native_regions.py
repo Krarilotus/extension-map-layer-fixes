@@ -21,9 +21,10 @@ class NativeRegionTests(unittest.TestCase):
         for tile in islands+chain: native.put(logic+tile*4,0)
         for i,tile in enumerate(chain):
             uc.mem_write(linkage+tile,bytes([(0x40 if i else 0)|(4 if i+1<len(chain) else 0)]))
-        self.assertEqual(bytes(uc.mem_read(compare,8)),bytes(patch.original(patch.profiles[variant]).values()))
+        site={'address':compare,'regions':regions}
+        self.assertEqual(bytes(uc.mem_read(compare,8)),bytes(patch.original(site).values()))
         if fixed:
-            jump,body=patch.patch(patch.profiles[variant],0x3df1000)
+            jump,body=patch.patch(site,0x3df1000)
             uc.mem_write(0x3df1000,bytes(body.values()))
             uc.mem_write(compare,bytes(jump.values()))
         # Only memset and loading-display services are stand-ins.

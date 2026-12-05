@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Read the region array address from the matched instruction; no fixed addresses.
+- Missing or changed game code turns off only that fix and logs an ERROR naming it.
+- Add store discovery tags and descriptions in all nine launcher languages.
+
 ## 0.1.3 (preview)
 
 - Trace native map/save preparation and document file compatibility separately
