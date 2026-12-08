@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0
+
+- Version 1.0.0.
+
 ## 0.1.4
 
 - Read the region array address from the matched instruction; no fixed addresses.
